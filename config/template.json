@@ -5,7 +5,5 @@
     "loggingPath": "Logging path",
     "htmlPath": "HTML files path",
     "dataPath": "Data path",
-    "indexPath": "Cached index path",
-    "comparePath": "Compare python script path",
-    "compareVenvPath": "Venv activation path"
+    "indexPath": "Cached index path"
 }

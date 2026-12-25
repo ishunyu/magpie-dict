@@ -1,7 +1,7 @@
 # Magpie Dictionary
 An online dictionary based on the subtitle translations from the The Magpie Bridge Brigade. Built in Go.
 
-The goal of this project is to provide subtitle translations by comparing translated text side-by-side. It supports a proprietary format that allows subtitles from different time slices to be compared, please see [DATA_FORMAT.md](DATA_FORMAT.md). This data file can be produced by scripts from the [CompareSBV](https://github.com/BrigadeMagpie/CompareSBV) project.
+The goal of this project is to provide subtitle translations by comparing translated text side-by-side. It supports a proprietary format that allows subtitles from different time slices to be compared, please see [DATA_FORMAT.md](DATA_FORMAT.md). This data file can be produced by the [CompareSBV-go](https://github.com/BrigadeMagpie/CompareSBV-go) project.
 
 ## Getting Started
 ### Requirements

@@ -27,7 +27,7 @@ func main() {
 	http.HandleFunc("/shows", RequestLogHandler(ShowsHandler(index)))
 	http.HandleFunc("/search", RequestLogHandler(GetSearchHandler(index)))
 	http.HandleFunc("/subs", RequestLogHandler(SubsHandler(index)))
-	http.HandleFunc("/comparefiles", RequestLogHandler(CompareHandler(config.TmpPath, config.ComparePath, config.CompareVenvPath)))
+	http.HandleFunc("/comparefiles", RequestLogHandler(CompareHandler(config.TmpPath)))
 
 	url := fmt.Sprintf("%s:%d", config.Hostname, config.Port)
 	log.Infof("Starting server on %v", url)
