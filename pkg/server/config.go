@@ -13,10 +13,8 @@ type Config struct {
 	LoggingPath     string `json:"loggingPath"`
 	HtmlPath        string `json:"htmlPath"`
 	DataPath        string `json:"dataPath"`
-	IndexPath       string `json:"indexPath"`
-	ComparePath     string `json:"comparePath"`
-	CompareVenvPath string `json:"compareVenvPath"`
-	TmpPath         string `json:"tmpPath"`
+	IndexPath string `json:"indexPath"`
+	TmpPath   string `json:"tmpPath"`
 }
 
 // GetConfig returns config data based in json

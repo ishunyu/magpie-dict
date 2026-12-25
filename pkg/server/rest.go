@@ -1,17 +1,16 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strconv"
 	"time"
 
+	"github.com/BrigadeMagpie/CompareSBV-go/pkg/compare"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -57,9 +56,9 @@ func SubsHandler(index *Index) HandlerFunc {
 	}
 }
 
-func CompareHandler(tmpPath string, comparePath string, compareVenvPath string) HandlerFunc {
+func CompareHandler(tmpPath string) HandlerFunc {
 	return func(w http.ResponseWriter, req *http.Request, stats *RequestStats) {
-		handleCompare(w, req, tmpPath, comparePath, compareVenvPath, stats)
+		handleCompare(w, req, tmpPath, stats)
 	}
 }
 
@@ -140,8 +139,6 @@ func handleCompare(
 	w http.ResponseWriter,
 	req *http.Request,
 	tmpPath string,
-	comparePath string,
-	compareVenvPath string,
 	stats *RequestStats) {
 
 	logger := log.WithField(KEY_REQUEST_ID, stats.RequestID())
@@ -161,20 +158,17 @@ func handleCompare(
 	}
 
 	output_file := filepath.Join(dir, "output.xlsx")
-	var shCmd string
-	if chinese_file == "" {
-		shCmd = fmt.Sprintf("%s %s %s %s %s %s %s %s %s", ".", compareVenvPath, ";", "python", comparePath, "-o", output_file, original_file, revised_file)
-	} else {
-		shCmd = fmt.Sprintf("%s %s %s %s %s %s %s %s %s %s", ".", compareVenvPath, ";", "python", comparePath, "-o", output_file, original_file, revised_file, chinese_file)
-	}
-	logger.Infof("executing: \"%s\"", shCmd)
-	cmd := exec.Command("/bin/sh", "-c", shCmd)
-
-	var out bytes.Buffer
-	cmd.Stdout = &out
-	err := cmd.Run()
+	result, err := compare.ReviewCompare(original_file, revised_file, chinese_file, false)
 	if err != nil {
 		logger.Error(err)
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	rows := result.FormatReviewRows(true)
+	if err := compare.NewExcelFormatter(output_file).WriteReview(rows, result.HasRef); err != nil {
+		logger.Error(err)
+		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
 
